@@ -237,9 +237,10 @@ refuses any file over 2 MB. Turn the hook on once per clone:
 git config core.hooksPath .githooks
 ```
 
-## Data and licence
+## Licence
 
-All map data comes from [City of Toronto Open Data](https://open.toronto.ca/) and is used under the
+The code and documentation are under the [MIT licence](LICENSE). The data is not: all map data comes from [City of Toronto Open Data](https://open.toronto.ca/) and is used under the
 [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/). The tilesets you build are derived
 from that data and carry the same attribution. This project is not affiliated with or endorsed by the City of
-Toronto. When adapting it for another city, use that city's licence name and link in the tileset attribution.
+Toronto. When adapting it for another city, that city's data licence applies; put its name and link in the tileset
+attribution.
