@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "name": "lake_clip",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "note": "Rough Lake Ontario extent, just past the shoreline (city's southern edge is ~43.58). City land (neighbourhoods) is erased from this to leave water." },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-79.545, 43.588],
+          [-79.120, 43.795],
+          [-79.120, 43.560],
+          [-79.545, 43.560],
+          [-79.545, 43.588]
+        ]]
+      }
+    }
+  ]
+}

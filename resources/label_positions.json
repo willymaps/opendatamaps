@@ -1,0 +1,5 @@
+{
+  "_comment": "Fixed [lon, lat] anchors for former municipality labels, replacing the computed point-on-surface. Used by every basemap (base, base-light, world). York sits north of Line 5 (Eglinton, ~43.6875 here); North York sits midway between Line 1's Yonge (~-79.409) and Spadina (~-79.462) branches.",
+  "York": [-79.475, 43.7005],
+  "North York": [-79.436, 43.751]
+}

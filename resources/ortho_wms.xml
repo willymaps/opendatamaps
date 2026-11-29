@@ -1,0 +1,33 @@
+<GDAL_WMS>
+  <!--
+    The City of Toronto's current-year orthoimagery tile cache (Web Mercator, 256 px tiles) described
+    to GDAL as one raster. GDAL fetches tiles on demand, from the cache level matching each read's
+    resolution, and keeps them in a local disk cache. Used by `make ortho` (rio pmtiles).
+    Source: https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho/MapServer
+    Licence: Open Government Licence - Toronto
+    (GDAL only recognises this file if it starts with <GDAL_WMS>, so the comment lives inside.)
+  -->
+  <Service name="TMS">
+    <ServerUrl>https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho/MapServer/tile/${z}/${y}/${x}</ServerUrl>
+  </Service>
+  <DataWindow>
+    <UpperLeftX>-20037508.342787</UpperLeftX>
+    <UpperLeftY>20037508.342787</UpperLeftY>
+    <LowerRightX>20037508.342787</LowerRightX>
+    <LowerRightY>-20037508.342787</LowerRightY>
+    <TileLevel>17</TileLevel>
+    <TileCountX>1</TileCountX>
+    <TileCountY>1</TileCountY>
+    <YOrigin>top</YOrigin>
+  </DataWindow>
+  <Projection>EPSG:3857</Projection>
+  <BlockSizeX>256</BlockSizeX>
+  <BlockSizeY>256</BlockSizeY>
+  <BandsCount>3</BandsCount>
+  <MaxConnections>4</MaxConnections>
+  <UserAgent>toronto-open-data-basemap (open data tile build)</UserAgent>
+  <ZeroBlockHttpCodes>204,404</ZeroBlockHttpCodes>
+  <Cache>
+    <Path>tmp/ortho/cache</Path>
+  </Cache>
+</GDAL_WMS>

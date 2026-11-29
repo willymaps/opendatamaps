@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Refuse to commit large files (tilesets, downloads, intermediates belong in data/ and tmp/, which are
+# git-ignored). Enable once per clone:  git config core.hooksPath .githooks
+# Override for a single commit, if a large file really is meant to be committed:  git commit --no-verify
+set -euo pipefail
+max_kb=${MAX_FILE_KB:-2048}
+status=0
+while IFS= read -r -d '' file; do
+	size=$(git cat-file -s ":$file")
+	if (( size > max_kb * 1024 )); then
+		echo "pre-commit: $file is $(( size / 1024 )) KB (limit ${max_kb} KB). Is it build output? Unstage it with: git restore --staged \"$file\"" >&2
+		status=1
+	fi
+done < <(git diff --cached --name-only --diff-filter=AM -z)
+exit $status

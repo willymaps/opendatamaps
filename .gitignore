@@ -1,0 +1,20 @@
+# Everything the pipeline downloads or produces. Rebuild with `make`.
+tmp/
+data/
+
+# Safety net in case large files end up elsewhere
+*.pmtiles
+*.mbtiles
+*.gpkg
+*.zip
+*.part
+*.geojson
+!resources/*.geojson
+!resources/**/*.geojson
+
+# Python environment for rio-pmtiles (`make ortho` creates it)
+.venv/
+.venv*/
+
+# OS / editor noise
+.DS_Store
