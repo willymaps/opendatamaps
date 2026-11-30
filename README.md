@@ -11,17 +11,10 @@ You can see the Toronto tilesets in use at [williambdavis.ca/projects/torontodat
 
 ### 1. Install the tools
 
-| Tool | Used for | macOS (Homebrew) |
-|---|---|---|
-| GNU make, curl, unzip | the pipeline | preinstalled |
-| [jq](https://jqlang.github.io/jq/) | reading the portal's API | `brew install jq` |
-| [GDAL](https://gdal.org/) (`ogr2ogr`, `gdalwarp`…) | format and projection conversion | `brew install gdal` |
-| [Node](https://nodejs.org/) (version in `.nvmrc`) | the scripts in `scripts/` | `nvm install` |
-| [mapshaper](https://github.com/mbloch/mapshaper) | cleaning, clipping, simplifying | `npm install -g mapshaper` |
-| [tippecanoe](https://github.com/felt/tippecanoe) ≥ 2.x (with `tile-join`) | tiling | `brew install tippecanoe` |
-| Python 3.7+ | `make ortho` only (installs rio-pmtiles into `.venv/`) | preinstalled |
-
-Then check them:
+The pipeline uses GNU make, curl and unzip, plus [jq](https://jqlang.github.io/jq/),
+[GDAL](https://gdal.org/), [Node](https://nodejs.org/) (the version in `.nvmrc`),
+[mapshaper](https://github.com/mbloch/mapshaper), [tippecanoe](https://github.com/felt/tippecanoe) 2.x or later,
+and Python 3.7+ (only for `make ortho`). Then check them:
 
 ```bash
 nvm use          # the Node version in .nvmrc
