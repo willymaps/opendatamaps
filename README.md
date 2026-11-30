@@ -45,7 +45,8 @@ kept, so later runs only redo what changed.
   Cloudflare R2, most static hosts; not GitHub Pages for large files). In MapLibre, register the
   [pmtiles](https://github.com/protomaps/PMTiles) protocol and point a vector source at
   `pmtiles://https://your-host/base.pmtiles`. To see a tileset's layers and attributes, run
-  `pmtiles show --metadata data/base.pmtiles`.
+  `pmtiles show --metadata data/base.pmtiles`. Ready-made MapLibre styles for each tileset are in
+  **[styles/](styles/)**.
 - **Desktop GIS:** open the `.mbtiles` files directly in QGIS (Add Layer → Vector Tile Layer), or use `vector.gpkg`
   (`make gpkg`) for the cleaned features themselves.
 
