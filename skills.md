@@ -177,8 +177,8 @@ Use this when the city publishes aerial imagery as an ArcGIS MapServer tile cach
 
 ## 7. Using the tiles
 
-The tiles are style-agnostic: any MapLibre style that uses the layer names and attributes in the README's Layers
-table works. Toronto's styles and viewer (a SvelteKit + MapLibre app with previews, a map viewer and downloads) are
+The tiles are style-agnostic: any MapLibre style that uses their layer names and attributes works
+(`pmtiles show --metadata data/base.pmtiles` lists them; step 1 maps each layer to its dataset). Toronto's styles and viewer (a SvelteKit + MapLibre app with previews, a map viewer and downloads) are
 at [williambdavis.ca/projects/torontodata](https://williambdavis.ca/projects/torontodata/).
 
 - Host `.pmtiles` where HTTP range requests and CORS work (S3, Cloudflare R2, most CDNs).
