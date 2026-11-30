@@ -1,0 +1,1206 @@
+{
+  "version": 8,
+  "name": "Toronto base-light (light)",
+  "sources": {
+    "toronto-light": {
+      "type": "vector",
+      "url": "pmtiles://base-light.pmtiles",
+      "maxzoom": 14,
+      "attribution": "<a href=\"https://open.toronto.ca/open-data-licence/\">Open Government Licence – Toronto</a>"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#ffffff"
+      }
+    },
+    {
+      "id": "land",
+      "type": "fill",
+      "source": "toronto-light",
+      "source-layer": "admin",
+      "paint": {
+        "fill-color": "#f5f5f5",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "source": "toronto-light",
+      "source-layer": "water",
+      "paint": {
+        "fill-color": "#ffffff",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "parks",
+      "type": "fill",
+      "source": "toronto-light",
+      "source-layer": "parks",
+      "paint": {
+        "fill-color": "#e9e9e9",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "water-inland",
+      "type": "fill",
+      "source": "toronto-light",
+      "source-layer": "water_inland",
+      "paint": {
+        "fill-color": "#d4d4d4"
+      }
+    },
+    {
+      "id": "paths",
+      "type": "line",
+      "source": "toronto-light",
+      "source-layer": "paths",
+      "minzoom": 14,
+      "paint": {
+        "line-color": "#cfcfcf",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.6,
+          19,
+          2
+        ],
+        "line-dasharray": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "road-casing",
+      "type": "line",
+      "source": "toronto-light",
+      "source-layer": "centreline",
+      "minzoom": 12,
+      "filter": [
+        "!=",
+        [
+          "match",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "expressway",
+            "expressway ramp"
+          ],
+          "motorway",
+          [
+            "major arterial",
+            "major arterial ramp"
+          ],
+          "major",
+          [
+            "minor arterial",
+            "minor arterial ramp"
+          ],
+          "minor",
+          [
+            "collector",
+            "collector ramp",
+            "busway"
+          ],
+          "collector",
+          [
+            "local",
+            "access road"
+          ],
+          "local",
+          [
+            "trail",
+            "walkway"
+          ],
+          "path",
+          "service"
+        ],
+        "path"
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round",
+        "line-sort-key": [
+          "match",
+          [
+            "match",
+            [
+              "get",
+              "kind"
+            ],
+            [
+              "expressway",
+              "expressway ramp"
+            ],
+            "motorway",
+            [
+              "major arterial",
+              "major arterial ramp"
+            ],
+            "major",
+            [
+              "minor arterial",
+              "minor arterial ramp"
+            ],
+            "minor",
+            [
+              "collector",
+              "collector ramp",
+              "busway"
+            ],
+            "collector",
+            [
+              "local",
+              "access road"
+            ],
+            "local",
+            [
+              "trail",
+              "walkway"
+            ],
+            "path",
+            "service"
+          ],
+          "motorway",
+          6,
+          "major",
+          5,
+          "minor",
+          4,
+          "collector",
+          3,
+          "local",
+          2,
+          1
+        ]
+      },
+      "paint": {
+        "line-color": "#d9d9d9",
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "kind"
+              ],
+              [
+                "expressway",
+                "expressway ramp"
+              ],
+              "motorway",
+              [
+                "major arterial",
+                "major arterial ramp"
+              ],
+              "major",
+              [
+                "minor arterial",
+                "minor arterial ramp"
+              ],
+              "minor",
+              [
+                "collector",
+                "collector ramp",
+                "busway"
+              ],
+              "collector",
+              [
+                "local",
+                "access road"
+              ],
+              "local",
+              [
+                "trail",
+                "walkway"
+              ],
+              "path",
+              "service"
+            ],
+            "motorway",
+            3.2,
+            "major",
+            2.8,
+            "minor",
+            2.4,
+            "collector",
+            2,
+            "local",
+            1.8,
+            1.2
+          ],
+          16,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "kind"
+              ],
+              [
+                "expressway",
+                "expressway ramp"
+              ],
+              "motorway",
+              [
+                "major arterial",
+                "major arterial ramp"
+              ],
+              "major",
+              [
+                "minor arterial",
+                "minor arterial ramp"
+              ],
+              "minor",
+              [
+                "collector",
+                "collector ramp",
+                "busway"
+              ],
+              "collector",
+              [
+                "local",
+                "access road"
+              ],
+              "local",
+              [
+                "trail",
+                "walkway"
+              ],
+              "path",
+              "service"
+            ],
+            "motorway",
+            12,
+            "major",
+            10,
+            "minor",
+            8.5,
+            "collector",
+            7,
+            "local",
+            6,
+            3.5
+          ],
+          19,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "kind"
+              ],
+              [
+                "expressway",
+                "expressway ramp"
+              ],
+              "motorway",
+              [
+                "major arterial",
+                "major arterial ramp"
+              ],
+              "major",
+              [
+                "minor arterial",
+                "minor arterial ramp"
+              ],
+              "minor",
+              [
+                "collector",
+                "collector ramp",
+                "busway"
+              ],
+              "collector",
+              [
+                "local",
+                "access road"
+              ],
+              "local",
+              [
+                "trail",
+                "walkway"
+              ],
+              "path",
+              "service"
+            ],
+            "motorway",
+            27,
+            "major",
+            23,
+            "minor",
+            19,
+            "collector",
+            15,
+            "local",
+            13,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "id": "roads",
+      "type": "line",
+      "source": "toronto-light",
+      "source-layer": "centreline",
+      "filter": [
+        "!=",
+        [
+          "match",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "expressway",
+            "expressway ramp"
+          ],
+          "motorway",
+          [
+            "major arterial",
+            "major arterial ramp"
+          ],
+          "major",
+          [
+            "minor arterial",
+            "minor arterial ramp"
+          ],
+          "minor",
+          [
+            "collector",
+            "collector ramp",
+            "busway"
+          ],
+          "collector",
+          [
+            "local",
+            "access road"
+          ],
+          "local",
+          [
+            "trail",
+            "walkway"
+          ],
+          "path",
+          "service"
+        ],
+        "path"
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round",
+        "line-sort-key": [
+          "match",
+          [
+            "match",
+            [
+              "get",
+              "kind"
+            ],
+            [
+              "expressway",
+              "expressway ramp"
+            ],
+            "motorway",
+            [
+              "major arterial",
+              "major arterial ramp"
+            ],
+            "major",
+            [
+              "minor arterial",
+              "minor arterial ramp"
+            ],
+            "minor",
+            [
+              "collector",
+              "collector ramp",
+              "busway"
+            ],
+            "collector",
+            [
+              "local",
+              "access road"
+            ],
+            "local",
+            [
+              "trail",
+              "walkway"
+            ],
+            "path",
+            "service"
+          ],
+          "motorway",
+          6,
+          "major",
+          5,
+          "minor",
+          4,
+          "collector",
+          3,
+          "local",
+          2,
+          1
+        ]
+      },
+      "paint": {
+        "line-color": [
+          "step",
+          [
+            "zoom"
+          ],
+          "#d9d9d9",
+          12,
+          "#ffffff"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "kind"
+              ],
+              [
+                "expressway",
+                "expressway ramp"
+              ],
+              "motorway",
+              [
+                "major arterial",
+                "major arterial ramp"
+              ],
+              "major",
+              [
+                "minor arterial",
+                "minor arterial ramp"
+              ],
+              "minor",
+              [
+                "collector",
+                "collector ramp",
+                "busway"
+              ],
+              "collector",
+              [
+                "local",
+                "access road"
+              ],
+              "local",
+              [
+                "trail",
+                "walkway"
+              ],
+              "path",
+              "service"
+            ],
+            "motorway",
+            0.8,
+            "major",
+            0.5,
+            "minor",
+            0.4,
+            "collector",
+            0.3,
+            "local",
+            0.3,
+            0.3
+          ],
+          12,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "kind"
+              ],
+              [
+                "expressway",
+                "expressway ramp"
+              ],
+              "motorway",
+              [
+                "major arterial",
+                "major arterial ramp"
+              ],
+              "major",
+              [
+                "minor arterial",
+                "minor arterial ramp"
+              ],
+              "minor",
+              [
+                "collector",
+                "collector ramp",
+                "busway"
+              ],
+              "collector",
+              [
+                "local",
+                "access road"
+              ],
+              "local",
+              [
+                "trail",
+                "walkway"
+              ],
+              "path",
+              "service"
+            ],
+            "motorway",
+            2.2,
+            "major",
+            1.8,
+            "minor",
+            1.4,
+            "collector",
+            1,
+            "local",
+            0.8,
+            0.5
+          ],
+          16,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "kind"
+              ],
+              [
+                "expressway",
+                "expressway ramp"
+              ],
+              "motorway",
+              [
+                "major arterial",
+                "major arterial ramp"
+              ],
+              "major",
+              [
+                "minor arterial",
+                "minor arterial ramp"
+              ],
+              "minor",
+              [
+                "collector",
+                "collector ramp",
+                "busway"
+              ],
+              "collector",
+              [
+                "local",
+                "access road"
+              ],
+              "local",
+              [
+                "trail",
+                "walkway"
+              ],
+              "path",
+              "service"
+            ],
+            "motorway",
+            10,
+            "major",
+            8,
+            "minor",
+            6.5,
+            "collector",
+            5,
+            "local",
+            4,
+            2
+          ],
+          19,
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "kind"
+              ],
+              [
+                "expressway",
+                "expressway ramp"
+              ],
+              "motorway",
+              [
+                "major arterial",
+                "major arterial ramp"
+              ],
+              "major",
+              [
+                "minor arterial",
+                "minor arterial ramp"
+              ],
+              "minor",
+              [
+                "collector",
+                "collector ramp",
+                "busway"
+              ],
+              "collector",
+              [
+                "local",
+                "access road"
+              ],
+              "local",
+              [
+                "trail",
+                "walkway"
+              ],
+              "path",
+              "service"
+            ],
+            "motorway",
+            24,
+            "major",
+            20,
+            "minor",
+            16,
+            "collector",
+            12,
+            "local",
+            10,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "railway",
+      "type": "line",
+      "source": "toronto-light",
+      "source-layer": "railway",
+      "paint": {
+        "line-color": "#bcbcbc",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.5,
+          12,
+          1,
+          16,
+          3,
+          19,
+          5
+        ]
+      }
+    },
+    {
+      "id": "railway-dash",
+      "type": "line",
+      "source": "toronto-light",
+      "source-layer": "railway",
+      "minzoom": 13,
+      "paint": {
+        "line-color": "#f5f5f5",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          0.5,
+          16,
+          1.5,
+          19,
+          2.5
+        ],
+        "line-dasharray": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "buildings",
+      "type": "fill",
+      "source": "toronto-light",
+      "source-layer": "massing",
+      "minzoom": 14,
+      "paint": {
+        "fill-color": "#e1e1e1"
+      }
+    },
+    {
+      "id": "city-outline",
+      "type": "line",
+      "source": "toronto-light",
+      "source-layer": "admin_outline",
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#9c9c9c",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.5,
+          12,
+          0.8,
+          16,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "transit-lines",
+      "type": "line",
+      "source": "toronto-light",
+      "source-layer": "transit_line",
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#7d7d7d",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.5,
+          12,
+          3,
+          16,
+          6,
+          19,
+          9
+        ]
+      }
+    },
+    {
+      "id": "transit-stops",
+      "type": "circle",
+      "source": "toronto-light",
+      "source-layer": "transit_stop",
+      "paint": {
+        "circle-color": "#ffffff",
+        "circle-stroke-color": "#555555",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          1.5,
+          12,
+          3,
+          16,
+          6,
+          19,
+          9
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.5,
+          12,
+          1,
+          16,
+          1.75
+        ],
+        "circle-pitch-alignment": "map"
+      }
+    },
+    {
+      "id": "street-labels-major",
+      "type": "symbol",
+      "source": "toronto-light",
+      "source-layer": "centreline",
+      "minzoom": 12,
+      "filter": [
+        "match",
+        [
+          "match",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "expressway",
+            "expressway ramp"
+          ],
+          "motorway",
+          [
+            "major arterial",
+            "major arterial ramp"
+          ],
+          "major",
+          [
+            "minor arterial",
+            "minor arterial ramp"
+          ],
+          "minor",
+          [
+            "collector",
+            "collector ramp",
+            "busway"
+          ],
+          "collector",
+          [
+            "local",
+            "access road"
+          ],
+          "local",
+          [
+            "trail",
+            "walkway"
+          ],
+          "path",
+          "service"
+        ],
+        [
+          "motorway",
+          "major",
+          "minor"
+        ],
+        true,
+        false
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": 350,
+        "text-field": [
+          "get",
+          "label"
+        ],
+        "text-font": [
+          "System Medium",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "avenir next",
+          "avenir",
+          "segoe ui",
+          "helvetica neue",
+          "Adwaita Sans",
+          "Cantarell",
+          "Ubuntu",
+          "roboto",
+          "noto",
+          "helvetica",
+          "arial",
+          "sans-serif"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          10,
+          17,
+          14
+        ],
+        "text-max-angle": 30
+      },
+      "paint": {
+        "text-color": "#6a6a6a",
+        "text-halo-color": "#f5f5f5",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "street-labels",
+      "type": "symbol",
+      "source": "toronto-light",
+      "source-layer": "centreline",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "!=",
+          [
+            "match",
+            [
+              "get",
+              "kind"
+            ],
+            [
+              "expressway",
+              "expressway ramp"
+            ],
+            "motorway",
+            [
+              "major arterial",
+              "major arterial ramp"
+            ],
+            "major",
+            [
+              "minor arterial",
+              "minor arterial ramp"
+            ],
+            "minor",
+            [
+              "collector",
+              "collector ramp",
+              "busway"
+            ],
+            "collector",
+            [
+              "local",
+              "access road"
+            ],
+            "local",
+            [
+              "trail",
+              "walkway"
+            ],
+            "path",
+            "service"
+          ],
+          "path"
+        ],
+        [
+          "!",
+          [
+            "match",
+            [
+              "match",
+              [
+                "get",
+                "kind"
+              ],
+              [
+                "expressway",
+                "expressway ramp"
+              ],
+              "motorway",
+              [
+                "major arterial",
+                "major arterial ramp"
+              ],
+              "major",
+              [
+                "minor arterial",
+                "minor arterial ramp"
+              ],
+              "minor",
+              [
+                "collector",
+                "collector ramp",
+                "busway"
+              ],
+              "collector",
+              [
+                "local",
+                "access road"
+              ],
+              "local",
+              [
+                "trail",
+                "walkway"
+              ],
+              "path",
+              "service"
+            ],
+            [
+              "motorway",
+              "major",
+              "minor"
+            ],
+            true,
+            false
+          ]
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": 300,
+        "text-field": [
+          "get",
+          "label"
+        ],
+        "text-font": [
+          "System Regular",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "avenir next",
+          "avenir",
+          "segoe ui",
+          "helvetica neue",
+          "Adwaita Sans",
+          "Cantarell",
+          "Ubuntu",
+          "roboto",
+          "noto",
+          "helvetica",
+          "arial",
+          "sans-serif"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          9,
+          18,
+          13
+        ],
+        "text-max-angle": 30
+      },
+      "paint": {
+        "text-color": "#6a6a6a",
+        "text-halo-color": "#f5f5f5",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "admin-labels",
+      "type": "symbol",
+      "source": "toronto-light",
+      "source-layer": "admin_labels",
+      "minzoom": 10,
+      "maxzoom": 15,
+      "layout": {
+        "text-field": [
+          "get",
+          "label"
+        ],
+        "text-font": [
+          "System Medium",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "avenir next",
+          "avenir",
+          "segoe ui",
+          "helvetica neue",
+          "Adwaita Sans",
+          "Cantarell",
+          "Ubuntu",
+          "roboto",
+          "noto",
+          "helvetica",
+          "arial",
+          "sans-serif"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          15,
+          11.99,
+          18,
+          12,
+          11,
+          14,
+          13
+        ],
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.12,
+        "text-max-width": 7,
+        "text-allow-overlap": true,
+        "text-offset": [
+          "match",
+          [
+            "get",
+            "label"
+          ],
+          "Toronto",
+          [
+            "literal",
+            [
+              0,
+              1.2
+            ]
+          ],
+          [
+            "literal",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "paint": {
+        "text-color": "#3a3a3a",
+        "text-halo-color": "#3a3a3a",
+        "text-halo-width": 0.4,
+        "text-opacity": 0.5
+      }
+    }
+  ]
+}

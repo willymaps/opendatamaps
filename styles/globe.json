@@ -1,0 +1,756 @@
+{
+  "version": 8,
+  "name": "Toronto, scaled to span the world",
+  "sources": {
+    "toronto": {
+      "type": "vector",
+      "url": "pmtiles://world.pmtiles",
+      "maxzoom": 7,
+      "attribution": "<a href=\"https://open.toronto.ca/open-data-licence/\">Open Government Licence – Toronto</a>"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#ffffff"
+      }
+    },
+    {
+      "id": "admin-fill",
+      "type": "fill",
+      "source": "toronto",
+      "source-layer": "admin",
+      "minzoom": 0,
+      "paint": {
+        "fill-color": "#cbd7d6",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "source": "toronto",
+      "source-layer": "water",
+      "minzoom": 0,
+      "paint": {
+        "fill-color": "#ffffff",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "parks",
+      "type": "fill",
+      "source": "toronto",
+      "source-layer": "parks",
+      "minzoom": 0,
+      "paint": {
+        "fill-color": "#93b07d",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "water-inland",
+      "type": "fill",
+      "source": "toronto",
+      "source-layer": "water_inland",
+      "minzoom": 0,
+      "paint": {
+        "fill-color": "#8cc1e3"
+      }
+    },
+    {
+      "id": "park-paths",
+      "type": "line",
+      "source": "toronto",
+      "source-layer": "paths",
+      "minzoom": 3.5959148176647098,
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3.596,
+          0.6,
+          6.596,
+          1.5,
+          9.596,
+          3
+        ]
+      }
+    },
+    {
+      "id": "centreline-roads",
+      "type": "line",
+      "source": "toronto",
+      "source-layer": "centreline",
+      "minzoom": 0,
+      "maxzoom": 0.5959148176647098,
+      "filter": [
+        "!",
+        [
+          "in",
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "trail",
+              "walkway",
+              "laneway"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          -1.404,
+          [
+            "case",
+            [
+              "in",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "get",
+                    "kind"
+                  ]
+                ]
+              ],
+              [
+                "literal",
+                [
+                  "expressway",
+                  "major arterial",
+                  "minor arterial"
+                ]
+              ]
+            ],
+            0.4,
+            0.1
+          ],
+          0.596,
+          [
+            "case",
+            [
+              "in",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "get",
+                    "kind"
+                  ]
+                ]
+              ],
+              [
+                "literal",
+                [
+                  "expressway",
+                  "major arterial",
+                  "minor arterial"
+                ]
+              ]
+            ],
+            0.8,
+            0.25
+          ]
+        ],
+        "line-opacity": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          -1.404,
+          [
+            "case",
+            [
+              "in",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "get",
+                    "kind"
+                  ]
+                ]
+              ],
+              [
+                "literal",
+                [
+                  "expressway",
+                  "major arterial",
+                  "minor arterial"
+                ]
+              ]
+            ],
+            0.45,
+            0.2
+          ],
+          0.596,
+          [
+            "case",
+            [
+              "in",
+              [
+                "downcase",
+                [
+                  "to-string",
+                  [
+                    "get",
+                    "kind"
+                  ]
+                ]
+              ],
+              [
+                "literal",
+                [
+                  "expressway",
+                  "major arterial",
+                  "minor arterial"
+                ]
+              ]
+            ],
+            0.7,
+            0.4
+          ]
+        ]
+      }
+    },
+    {
+      "id": "roads",
+      "type": "fill",
+      "source": "toronto",
+      "source-layer": "roads",
+      "minzoom": 0.5959148176647098,
+      "paint": {
+        "fill-color": "#ffffff",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "railway",
+      "type": "line",
+      "source": "toronto",
+      "source-layer": "railway",
+      "minzoom": 0,
+      "paint": {
+        "line-color": "#909299",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          -1.404,
+          0.75,
+          2.596,
+          1.5,
+          6.596,
+          4,
+          9.596,
+          6
+        ]
+      }
+    },
+    {
+      "id": "railway-dash",
+      "type": "line",
+      "source": "toronto",
+      "source-layer": "railway",
+      "minzoom": 3.5959148176647098,
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3.596,
+          0.75,
+          6.596,
+          2,
+          9.596,
+          3
+        ],
+        "line-dasharray": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "massing",
+      "type": "fill-extrusion",
+      "source": "toronto",
+      "source-layer": "massing",
+      "minzoom": 0.5959148176647098,
+      "paint": {
+        "fill-extrusion-color": "#bbc6c5",
+        "fill-extrusion-height": [
+          "*",
+          [
+            "coalesce",
+            [
+              "get",
+              "height"
+            ],
+            0
+          ],
+          2710.0151140574267
+        ],
+        "fill-extrusion-base": [
+          "*",
+          [
+            "coalesce",
+            [
+              "get",
+              "base"
+            ],
+            0
+          ],
+          2710.0151140574267
+        ],
+        "fill-extrusion-opacity": 0.9
+      }
+    },
+    {
+      "id": "admin-outline",
+      "type": "line",
+      "source": "toronto",
+      "source-layer": "admin_outline",
+      "minzoom": 0,
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#394849",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          -1.404,
+          0.5,
+          2.596,
+          0.8,
+          6.596,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "transit-lines",
+      "type": "line",
+      "source": "toronto",
+      "source-layer": "transit_line",
+      "minzoom": 0,
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": [
+          "match",
+          [
+            "get",
+            "ref"
+          ],
+          "1",
+          "#f8c300",
+          "2",
+          "#00923f",
+          "4",
+          "#a21a68",
+          "5",
+          "#f37021",
+          "6",
+          "#959595",
+          "#555555"
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          -1.404,
+          1.5,
+          2.596,
+          3,
+          6.596,
+          6,
+          9.596,
+          9
+        ]
+      }
+    },
+    {
+      "id": "transit-stops",
+      "type": "circle",
+      "source": "toronto",
+      "source-layer": "transit_stop",
+      "minzoom": 0,
+      "paint": {
+        "circle-color": "#ffffff",
+        "circle-stroke-color": "#000000",
+        "circle-radius": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          -1.404,
+          1.5,
+          2.596,
+          3,
+          6.596,
+          6,
+          9.596,
+          9
+        ],
+        "circle-stroke-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          -1.404,
+          0.5,
+          2.596,
+          1,
+          6.596,
+          1.75
+        ],
+        "circle-pitch-alignment": "map"
+      }
+    },
+    {
+      "id": "street-labels-major",
+      "type": "symbol",
+      "source": "toronto",
+      "source-layer": "centreline",
+      "minzoom": 2.5959148176647098,
+      "filter": [
+        "in",
+        [
+          "downcase",
+          [
+            "to-string",
+            [
+              "get",
+              "kind"
+            ]
+          ]
+        ],
+        [
+          "literal",
+          [
+            "expressway",
+            "major arterial",
+            "minor arterial"
+          ]
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": 350,
+        "text-field": [
+          "get",
+          "label"
+        ],
+        "text-font": [
+          "System Medium",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "avenir next",
+          "avenir",
+          "segoe ui",
+          "helvetica neue",
+          "Adwaita Sans",
+          "Cantarell",
+          "Ubuntu",
+          "roboto",
+          "noto",
+          "helvetica",
+          "arial",
+          "sans-serif"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2.596,
+          10,
+          7.596,
+          14
+        ],
+        "text-max-angle": 30
+      },
+      "paint": {
+        "text-color": "#314e51",
+        "text-halo-color": "#eef6f4",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "street-labels",
+      "type": "symbol",
+      "source": "toronto",
+      "source-layer": "centreline",
+      "minzoom": 4.59591481766471,
+      "filter": [
+        "!",
+        [
+          "in",
+          [
+            "downcase",
+            [
+              "to-string",
+              [
+                "get",
+                "kind"
+              ]
+            ]
+          ],
+          [
+            "literal",
+            [
+              "expressway",
+              "major arterial",
+              "minor arterial"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": 300,
+        "text-field": [
+          "get",
+          "label"
+        ],
+        "text-font": [
+          "System Regular",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "avenir next",
+          "avenir",
+          "segoe ui",
+          "helvetica neue",
+          "Adwaita Sans",
+          "Cantarell",
+          "Ubuntu",
+          "roboto",
+          "noto",
+          "helvetica",
+          "arial",
+          "sans-serif"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4.596,
+          9,
+          8.596,
+          13
+        ],
+        "text-max-angle": 30
+      },
+      "paint": {
+        "text-color": "#314e51",
+        "text-halo-color": "#eef6f4",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "admin-labels",
+      "type": "symbol",
+      "source": "toronto",
+      "source-layer": "admin_labels",
+      "minzoom": 0.5959148176647098,
+      "maxzoom": 5.59591481766471,
+      "layout": {
+        "text-field": [
+          "get",
+          "label"
+        ],
+        "text-font": [
+          "System Medium",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "avenir next",
+          "avenir",
+          "segoe ui",
+          "helvetica neue",
+          "Adwaita Sans",
+          "Cantarell",
+          "Ubuntu",
+          "roboto",
+          "noto",
+          "helvetica",
+          "arial",
+          "sans-serif"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0.596,
+          15,
+          2.586,
+          18,
+          2.596,
+          11,
+          4.596,
+          13
+        ],
+        "text-transform": "uppercase",
+        "text-letter-spacing": 0.12,
+        "text-max-width": 7,
+        "text-allow-overlap": true,
+        "text-offset": [
+          "match",
+          [
+            "get",
+            "label"
+          ],
+          "Toronto",
+          [
+            "literal",
+            [
+              0,
+              1.2
+            ]
+          ],
+          [
+            "literal",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "paint": {
+        "text-color": "#314e51",
+        "text-halo-color": "#314e51",
+        "text-halo-width": 0.4,
+        "text-opacity": 0.5
+      }
+    },
+    {
+      "id": "address-labels",
+      "type": "symbol",
+      "source": "toronto",
+      "source-layer": "addresses",
+      "minzoom": 7.59591481766471,
+      "layout": {
+        "text-field": [
+          "get",
+          "num"
+        ],
+        "text-font": [
+          "System Regular",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "avenir next",
+          "avenir",
+          "segoe ui",
+          "helvetica neue",
+          "Adwaita Sans",
+          "Cantarell",
+          "Ubuntu",
+          "roboto",
+          "noto",
+          "helvetica",
+          "arial",
+          "sans-serif"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          7.596,
+          10,
+          9.596,
+          12
+        ],
+        "text-padding": 2
+      },
+      "paint": {
+        "text-color": "#314e51",
+        "text-halo-color": "#eef6f4",
+        "text-halo-width": 1
+      }
+    }
+  ],
+  "projection": {
+    "type": "globe"
+  },
+  "sky": {
+    "atmosphere-blend": 0
+  }
+}
